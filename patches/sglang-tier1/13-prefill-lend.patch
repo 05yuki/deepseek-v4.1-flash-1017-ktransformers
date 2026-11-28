@@ -33,14 +33,14 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01C2UBZdnrDZSBh8yQz8rc9g
 ---
  python/sglang/srt/layers/moe/kt_lend.py       | 1339 +++++++++++++++++
- python/sglang/srt/layers/moe/kt_lend_probe.py |  157 ++
+ python/sglang/srt/layers/moe/kt_lend_probe.py |  159 ++
  python/sglang/srt/layers/moe/kt_pinned.py     |  132 ++
  python/sglang/srt/managers/scheduler.py       |    5 +
  .../sglang/srt/model_executor/model_runner.py |    5 +
  python/sglang/srt/model_loader/loader.py      |   12 +
  python/sglang/srt/models/deepseek_v4.py       |   10 +-
  .../srt/models/deepseek_v4_replay_tail.py     |    5 +
- 8 files changed, 1664 insertions(+), 1 deletion(-)
+ 8 files changed, 1666 insertions(+), 1 deletion(-)
  create mode 100644 python/sglang/srt/layers/moe/kt_lend.py
  create mode 100644 python/sglang/srt/layers/moe/kt_lend_probe.py
  create mode 100644 python/sglang/srt/layers/moe/kt_pinned.py
@@ -1395,7 +1395,7 @@ new file mode 100644
 index 00000000..19ee7e1a
 --- /dev/null
 +++ b/python/sglang/srt/layers/moe/kt_lend_probe.py
-@@ -0,0 +1,157 @@
+@@ -0,0 +1,159 @@
 +"""Prefill-lend probe: what a chunk costs at a long prefix, without the prefill.
 +
 +KT_PREFILL_LEND_PROBE="<chunks>@<prefixes>", e.g. "2048,6144@0,131072,524288,991232":
@@ -1448,7 +1448,6 @@ index 00000000..19ee7e1a
 +    from sglang.srt.layers.moe import kt_lend
 +    from sglang.srt.managers.schedule_batch import Req, ScheduleBatch
 +    from sglang.srt.mem_cache.common import release_kv_cache
-+    from sglang.srt.mem_cache.unified_cache.component_type import ComponentType
 +    from sglang.srt.model_executor.forward_batch_info import ForwardBatch
 +    from sglang.srt.sampling.sampling_params import SamplingParams
 +    from sglang.srt.speculative.spec_info import SpeculativeAlgorithm
@@ -1512,7 +1511,10 @@ index 00000000..19ee7e1a
 +                    continue
 +                rtp.write((idx, slice(0, P)), loc)
 +                req.kv.set_row_len(P)
-+                req.kv.set_evicted_seqlen(ComponentType.SWA, P - tail)
++                # the cursor of every window the tree retires by: what is behind the
++                # tail was never allocated, and a cursor left at 0 frees it
++                for name, _ in tree.window_lengths():
++                    req.kv.set_evicted_seqlen(name, P - tail)
 +            while True:
 +                n = min(C, P_end + C - P)
 +                req.prefix_len, req.extend_end = P, P + n

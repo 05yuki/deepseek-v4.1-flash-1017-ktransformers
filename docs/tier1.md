@@ -30,7 +30,7 @@ the code" are on as soon as the patch is applied.
 | 10 | [`10-pool-swa-guard.patch`](#10-pool-swa-guard) | +17 / -0 | none |
 | 11 | [`11-placement.patch`](#11-placement) | +45 / -0 | none |
 | 12 | [`12-kv-vmm.patch`](#12-kv-vmm) | +242 / -0 | none |
-| 13 | [`13-prefill-lend.patch`](#13-prefill-lend) | +1664 / -1 | none |
+| 13 | [`13-prefill-lend.patch`](#13-prefill-lend) | +1666 / -1 | none |
 | 14 | [`14-stream-prefill.patch`](#14-stream-prefill) | +2062 / -14 | `loading`, `placement`, `prefill-lend` |
 | 15 | [`15-kv-lend-plan.patch`](#15-kv-lend-plan) | +1770 / -5 | `kv-vmm`, `prefill-lend` |
 | 16 | [`16-hot-lend.patch`](#16-hot-lend) | +736 / -34 | `kv-vmm`, `prefill-lend`, `stream-prefill`, `kv-lend-plan` |
