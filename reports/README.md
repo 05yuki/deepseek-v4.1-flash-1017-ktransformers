@@ -7,6 +7,8 @@ Such a report is filed when the changes do not reach loading, attention or the M
 
 | tag | machine | answer | tool calls | NLL minus reference | 35K prompt from the cache | decode median | first 35K prefill | report |
 |---|---|---|---|---|---|---|---|---|
+| 2026-11-29-0243 | 2 × RTX 5070 Ti, 2 × EPYC 7452, Ubuntu 26.04 | pass | 4 of 4 | -0.0027 (SE 0.0041) | 1.8 s again | 55.6 tok/s | 20.3 s | [report](2026-11-29-0243/rtx5070ti-x2-epyc7452-u2604.md) |
+| 2026-11-29-0243 | 1 × RTX 5070 Ti, 2 × EPYC 7452, Ubuntu 26.04 | pass | 4 of 4 | +0.0027 (SE 0.0047) | 1.9 s again | 39.5 tok/s | 27.6 s | [report](2026-11-29-0243/rtx5070ti-x1-epyc7452-u2604.md) |
 | 2026-11-14-1514 | 2 × RTX 5070 Ti, 2 × EPYC 7452, Ubuntu 26.04 | pass | 4 of 4 | -0.0006 (SE 0.0042) | 1.8 s again | 54.4 tok/s | 20.2 s | [report](2026-11-14-1514/rtx5070ti-x2-epyc7452-u2604.md) |
 | 2026-11-14-1514 | 1 × RTX 5070 Ti, 2 × EPYC 7452, Ubuntu 26.04 | pass | 4 of 4 | +0.0050 (SE 0.0037) | 1.9 s again | 39.6 tok/s | 27.6 s | [report](2026-11-14-1514/rtx5070ti-x1-epyc7452-u2604.md) |
 | 2026-11-14-1514 (+11, `serve.sh` changed) | 1 × RTX 4090, 2 × Xeon Platinum 8555C, Ubuntu 26.04, by a contributor | pass | 4 of 4 | +0.0005 (SE 0.0034) | 2.0 s again | 47.5 tok/s | 33.0 s | [report](2026-11-14-1514/rtx4090-x1-xeon8555c-u2604.md) |
