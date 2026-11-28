@@ -1,5 +1,11 @@
 # DeepSeek-V4.1-Flash-1017 on SGLang + KTransformers (CPU/GPU hybrid inference)
 
+> **Current work is in [yuzuri-deepseek-v4.1-flash-1017](https://github.com/05yuki/yuzuri-deepseek-v4.1-flash-1017).**
+> It serves the same checkpoint on a newer SGLang (`a9a27e92`) with six model patches; the rest comes from
+> [Yuzuri](https://github.com/05yuki/yuzuri)'s hooks.
+> New work lands there.
+> Qualification reports and issues are welcome there.
+
 Run [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) on one machine.
 
 - 512 GB of RAM and one or two ordinary GPUs ([Results](#results)).
